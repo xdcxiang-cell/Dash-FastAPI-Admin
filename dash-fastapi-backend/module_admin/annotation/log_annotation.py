@@ -176,28 +176,32 @@ class Log:
 
                     await LoginLogService.add_login_log_services(query_db, LogininforModel(**login_log))
             else:
-                current_user = await LoginService.get_current_user(request, token, query_db)
-                oper_name = current_user.user.user_name
-                dept_name = current_user.user.dept.dept_name if current_user.user.dept else None
-                operation_log = OperLogModel(
-                    title=self.title,
-                    business_type=self.business_type,
-                    method=func_path,
-                    request_method=request_method,
-                    operator_type=operator_type,
-                    oper_name=oper_name,
-                    dept_name=dept_name,
-                    oper_url=oper_url,
-                    oper_ip=oper_ip,
-                    oper_location=oper_location,
-                    oper_param=oper_param,
-                    json_result=json_result,
-                    status=status,
-                    error_msg=error_msg,
-                    oper_time=oper_time,
-                    cost_time=int(cost_time),
-                )
-                await OperationLogService.add_operation_log_services(query_db, operation_log)
+                # 测试环境跳过日志记录
+                if os.environ.get('TESTING') == 'True':
+                    pass
+                else:
+                    current_user = await LoginService.get_current_user(request, token, query_db)
+                    oper_name = current_user.user.user_name
+                    dept_name = current_user.user.dept.dept_name if current_user.user.dept else None
+                    operation_log = OperLogModel(
+                        title=self.title,
+                        business_type=self.business_type,
+                        method=func_path,
+                        request_method=request_method,
+                        operator_type=operator_type,
+                        oper_name=oper_name,
+                        dept_name=dept_name,
+                        oper_url=oper_url,
+                        oper_ip=oper_ip,
+                        oper_location=oper_location,
+                        oper_param=oper_param,
+                        json_result=json_result,
+                        status=status,
+                        error_msg=error_msg,
+                        oper_time=oper_time,
+                        cost_time=int(cost_time),
+                    )
+                    await OperationLogService.add_operation_log_services(query_db, operation_log)
 
             return result
 
