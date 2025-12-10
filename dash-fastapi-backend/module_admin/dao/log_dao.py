@@ -60,7 +60,7 @@ class OperationLogDao:
         :param operation_log: 操作日志对象
         :return: 新增校验结果
         """
-        db_operation_log = SysOperLog(**operation_log.model_dump())
+        db_operation_log = SysOperLog(**operation_log.model_dump(exclude={'oper_id'}))
         db.add(db_operation_log)
         await db.flush()
 
@@ -142,7 +142,7 @@ class LoginLogDao:
         :param login_log: 登录日志对象
         :return: 新增校验结果
         """
-        db_login_log = SysLogininfor(**login_log.model_dump())
+        db_login_log = SysLogininfor(**login_log.model_dump(exclude={'info_id'}))
         db.add(db_login_log)
         await db.flush()
 
