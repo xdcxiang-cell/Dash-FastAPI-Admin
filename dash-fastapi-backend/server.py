@@ -1,3 +1,6 @@
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from config.env import AppConfig
@@ -22,6 +25,7 @@ from module_admin.controller.post_controler import postController
 from module_admin.controller.role_controller import roleController
 from module_admin.controller.server_controller import serverController
 from module_admin.controller.user_controller import userController
+from module_conversation.controller.conversation_controller import conversationController
 from sub_applications.handle import handle_sub_applications
 from utils.common_util import worship
 from utils.log_util import logger
@@ -77,7 +81,18 @@ controller_list = [
     {'router': serverController, 'tags': ['系统监控-菜单管理']},
     {'router': cacheController, 'tags': ['系统监控-缓存监控']},
     {'router': commonController, 'tags': ['通用模块']},
+    {'router': conversationController, 'tags': ['会话管理模块']},
 ]
 
 for controller in controller_list:
     app.include_router(router=controller.get('router'), tags=controller.get('tags'))
+
+
+if __name__ == '__main__':
+    import uvicorn
+    uvicorn.run(
+        app='server:app',
+        host=AppConfig.app_host,
+        port=AppConfig.app_port,
+        reload=AppConfig.app_reload
+    )

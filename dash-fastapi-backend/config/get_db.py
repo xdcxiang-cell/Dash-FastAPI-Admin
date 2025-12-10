@@ -1,4 +1,17 @@
 from config.database import async_engine, AsyncSessionLocal, Base
+# 导入module_admin模块的实体
+from module_admin.entity.do.config_do import *
+from module_admin.entity.do.dept_do import *
+from module_admin.entity.do.dict_do import *
+from module_admin.entity.do.job_do import *
+from module_admin.entity.do.log_do import *
+from module_admin.entity.do.menu_do import *
+from module_admin.entity.do.notice_do import *
+from module_admin.entity.do.post_do import *
+from module_admin.entity.do.role_do import *
+from module_admin.entity.do.user_do import *
+# 导入module_conversation模块的实体
+from module_conversation.entity.do.conversation_do import *
 from utils.log_util import logger
 
 
